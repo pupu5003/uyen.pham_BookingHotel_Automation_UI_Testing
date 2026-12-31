@@ -1,0 +1,13 @@
+# nhập thông tin khách tên <Firstname> họ <Lastname> email <Email> số điện thoại <Phone>
+* nhập "Firstname" là <Firstname>
+* nhập "Lastname" là <Lastname>
+* nhập "Email" là <Email>
+* nhập "Phone" là <Phone>
+
+# chuẩn bị cho khách tên <tên> họ <họ> đặt phòng <roomId> còn trống từ ngày <checkin> đến ngày <checkout>
+* gán giá trị <tên> vào biến ":SC_ten"
+* gán giá trị <họ> vào biến ":SC_ho"
+* gán giá trị <roomId> vào biến ":SC_roomId"
+* gán giá trị <checkin> vào biến ":SC_ci"
+* gán giá trị <checkout> vào biến ":SC_co"
+* phòng <roomId> còn trống từ <checkin> đến <checkout>

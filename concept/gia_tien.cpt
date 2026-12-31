@@ -1,4 +1,0 @@
-# kiểm tra hiển thị thông tin giá tiền: giá <giá một đêm> mỗi đêm, <số đêm> đêm là <tiền phòng>, tổng tiền <tổng tiền>
-* kiểm tra hiển thị giá <giá một đêm> mỗi đêm
-* kiểm tra tóm tắt giá hiển thị <giá một đêm> x <số đêm> đêm là <tiền phòng>
-* kiểm tra tóm tắt giá hiển thị phí dọn phòng "25", phí dịch vụ "15" và tổng tiền <tổng tiền>

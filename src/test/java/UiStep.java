@@ -228,21 +228,6 @@ public class UiStep {
         waitVisible(By.tagName("h1"));
     }
 
-    /**
-     * Thanh <label> trên lịch phòng phải phủ đúng các đêm lưu trú: từ ngày nhận đến trước ngày trả.
-     * Đọc cả tháng chứa ngày trả để phát hiện trường hợp tô thừa ngày trả.
-     */
-    @Step({"lịch phòng hiển thị <label> cho các đêm từ <checkin> đến trước ngày <checkout>", "kiểm tra lịch phòng hiển thị <label> cho các đêm từ <checkin> đến trước ngày <checkout>"})
-    public void calendarShowsEvent(String label, String checkin, String checkout) {
-        LocalDate from = parseDate(checkin, LocalDate.now());
-        LocalDate to = parseDate(checkout, LocalDate.now().plusDays(1));
-        List<LocalDate> expected = from.datesUntil(to).toList();
-        List<LocalDate> window = from.datesUntil(to.plusDays(1)).toList();
-        java.util.Set<LocalDate> shown = eventDates(Store.resolve(label).trim(), window);
-        shown.removeIf(d -> d.isBefore(from) || d.isAfter(to));
-        assertThat(shown).as("Các ngày được tô \"%s\" trên lịch phòng", label).containsExactlyElementsOf(expected);
-    }
-
     /** Thanh <label> trên lịch phòng phải phủ đúng các ngày từ ngày nhận đến hết ngày trả (tính cả ngày trả). */
     @Step({"lịch phòng hiển thị <label> cho các đêm từ <checkin> đến ngày <checkout>", "kiểm tra lịch phòng hiển thị <label> cho các đêm từ <checkin> đến ngày <checkout>"})
     public void calendarShowsEventIncludingCheckout(String label, String checkin, String checkout) {

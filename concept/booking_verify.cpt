@@ -1,20 +1,3 @@
-# kiểm tra phòng <roomId> tồn tại
-* khởi tạo request với timeout bằng "30" giây
-* nối chuỗi văn bản "https://automationintesting.online/api/room/" <roomId> "" và lưu vào biến ":SC_url"
-* gửi request "GET" đến ":SC_url"
-* kiểm tra status bằng "200"
-* kiểm tra body response thoả các điều kiện trong bảng
-
-   |path    |type  |expression|
-   |--------|------|----------|
-   |$.roomid|number|<roomId>  |
-
-# kiểm tra phòng <roomId> không tồn tại
-* khởi tạo request với timeout bằng "30" giây
-* nối chuỗi văn bản "https://automationintesting.online/api/room/" <roomId> "" và lưu vào biến ":SC_url"
-* gửi request "GET" đến ":SC_url"
-* kiểm tra status bằng "404"
-
 # lấy danh sách booking của phòng <roomId>
 * đăng nhập với username ":ENV_admin_username" password ":ENV_admin_password" và lưu token vào biến ":SC_token"
 * khởi tạo request với timeout bằng "30" giây
@@ -100,3 +83,33 @@
 * gán ngày <checkin> theo định dạng API vào biến ":SC_tim_ci"
 * lấy danh sách booking của phòng <roomId>
 * kiểm tra số phần tử thoả "$.bookings[?(@.firstname=='${:SC_tim_ten}' && @.lastname=='${:SC_tim_ho}' && @.bookingdates.checkin=='${:SC_tim_ci}')]" bằng "0"
+
+# kiểm tra hiển thị thông tin giá tiền: giá <giá một đêm> mỗi đêm, <số đêm> đêm là <tiền phòng>, tổng tiền <tổng tiền>
+* kiểm tra hiển thị giá <giá một đêm> mỗi đêm
+* kiểm tra tóm tắt giá hiển thị <giá một đêm> x <số đêm> đêm là <tiền phòng>
+* kiểm tra tóm tắt giá hiển thị phí dọn phòng "25", phí dịch vụ "15" và tổng tiền <tổng tiền>
+
+# kiểm tra form có thông tin khách tên <Firstname> họ <Lastname> email <Email> số điện thoại <Phone>
+* kiểm tra ô "Firstname" có giá trị <Firstname>
+* kiểm tra ô "Lastname" có giá trị <Lastname>
+* kiểm tra ô "Email" có giá trị <Email>
+* kiểm tra ô "Phone" có giá trị <Phone>
+
+# kiểm tra đặt phòng <roomId> bị từ chối cho khách <tên> <họ> ngày nhận <checkin>
+* kiểm tra không hiển thị xác nhận đặt phòng
+* kiểm tra phòng <roomId> không có booking của khách <tên> <họ> ngày nhận <checkin>
+* kiểm tra hiển thị thông báo lỗi cho khách
+
+# kiểm tra đặt phòng <roomId> bị từ chối cho khách <tên> <họ> ngày nhận <checkin> và lịch phòng chỉ có khoảng từ <từ ngày> đến <đến ngày>
+* kiểm tra không hiển thị xác nhận đặt phòng
+* kiểm tra phòng <roomId> không có booking của khách <tên> <họ> ngày nhận <checkin>
+* lịch của phòng <roomId> có đúng 1 khoảng từ <từ ngày> đến <đến ngày>
+* kiểm tra hiển thị thông báo lỗi cho khách
+
+# kiểm tra phòng <roomId> không có booking nào
+* gán giá trị <roomId> vào biến ":SC_tim_phong"
+* khởi tạo request với timeout bằng "30" giây
+* nối chuỗi văn bản "https://automationintesting.online/api/booking/summary?roomid=" <roomId> "" và lưu vào biến ":SC_url"
+* gửi request "GET" đến ":SC_url"
+* kiểm tra status bằng "200"
+* kiểm tra số phần tử thoả "$.bookings[*]" bằng "0"
