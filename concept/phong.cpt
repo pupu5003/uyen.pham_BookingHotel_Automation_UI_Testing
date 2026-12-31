@@ -1,0 +1,75 @@
+# admin tạo phòng loại <loại phòng> giá <giá> và lưu mã phòng vào biến <variable>
+* đăng nhập với username ":ENV_admin_username" password ":ENV_admin_password" và lưu token vào biến ":SC_token"
+* khởi tạo request với timeout bằng "30" giây
+* với headers
+
+   |key         |value           |
+   |------------|----------------|
+   |Content-Type|application/json|
+   |Cookie      |:SC_token       |
+
+* với json body
+
+   |path         |type  |value                               |
+   |-------------|------|------------------------------------|
+   |$.roomName   |string|:random_[6]                         |
+   |$.type       |string|<loại phòng>                        |
+   |$.roomPrice  |number|<giá>                               |
+   |$.accessible |bool  |true                                |
+   |$.features   |json  |["WiFi"]                            |
+   |$.image      |string|/images/room2.jpg                   |
+   |$.description|string|Phòng test tự động, xoá sau khi chạy|
+
+* gửi request "POST" đến "https://automationintesting.online/api/room"
+* kiểm tra status bằng "201"
+* lưu giá trị body "$.roomid" vào <variable>
+
+# admin xóa phòng <roomId>
+* đăng nhập với username ":ENV_admin_username" password ":ENV_admin_password" và lưu token vào biến ":SC_token"
+* khởi tạo request với timeout bằng "30" giây
+* với headers
+
+   |key   |value    |
+   |------|---------|
+   |Cookie|:SC_token|
+* nối chuỗi văn bản "https://automationintesting.online/api/room/" <roomId> "" và lưu vào biến ":SC_url"
+* gửi request "DELETE" đến ":SC_url"
+* kiểm tra status bằng "202"
+
+# kiểm tra phòng <roomId> không có booking nào
+* gán giá trị <roomId> vào biến ":SC_tim_phong"
+* khởi tạo request với timeout bằng "30" giây
+* nối chuỗi văn bản "https://automationintesting.online/api/booking/summary?roomid=" <roomId> "" và lưu vào biến ":SC_url"
+* gửi request "GET" đến ":SC_url"
+* kiểm tra status bằng "200"
+* kiểm tra số phần tử thoả "$.bookings[*]" bằng "0"
+
+# mở form đặt loại phòng <roomtype> từ <checkin> đến <checkout>
+* chọn ngày nhận <checkin> và ngày trả <checkout> ở trang chủ
+* bấm button "Book now" ở phòng có loại phòng <roomtype>
+* kiểm tra lịch phòng hiển thị "Selected" cho các đêm từ <checkin> đến ngày <checkout>
+* bấm button "Reserve Now"
+* kiểm tra form thông tin khách hàng hiển thị các ô "Firstname", "Lastname", "Email", "Phone"
+
+# mở form đặt phòng <roomId> từ ngày <checkin> đến ngày <checkout>
+* gán giá trị <roomId> vào biến ":SC_form_phong"
+* gán ngày <checkin> theo định dạng API vào biến ":SC_form_ci"
+* gán ngày <checkout> theo định dạng API vào biến ":SC_form_co"
+* mở trang "https://automationintesting.online/reservation/${:SC_form_phong}?checkin=${:SC_form_ci}&checkout=${:SC_form_co}"
+* bấm button "Reserve Now"
+* kiểm tra form thông tin khách được hiển thị
+
+# lấy mã phòng của loại phòng <loại phòng> và lưu vào biến <variable>
+* gán giá trị <loại phòng> vào biến ":SC_tim_loai"
+* khởi tạo request với timeout bằng "30" giây
+* gửi request "GET" đến "https://automationintesting.online/api/room"
+* kiểm tra status bằng "200"
+* lưu phần tử đầu tiên body "$.rooms[?(@.type=='${:SC_tim_loai}')].roomid" vào <variable>
+
+# chọn ngày nhận <checkin>, ngày trả <checkout> ở trang chủ, chọn phòng <loại phòng> (mã phòng <roomId>) rồi bấm Reserve Now
+* chọn ngày nhận <checkin> và ngày trả <checkout> ở trang chủ
+* bấm button "Book now" ở phòng có loại phòng <loại phòng>
+* kiểm tra trang đặt phòng là phòng có mã <roomId>
+* kiểm tra khung đặt phòng được hiển thị
+* bấm button "Reserve Now"
+* kiểm tra form thông tin khách được hiển thị

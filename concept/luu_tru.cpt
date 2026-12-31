@@ -1,0 +1,12 @@
+# chọn ngày nhận <ngày nhận> và ngày trả <ngày trả> ở trang chủ
+* mở trang "Home"
+* chọn "Check In" là <ngày nhận>
+* chọn "Check Out" là <ngày trả>
+* bấm button "Check Availability"
+
+
+# chọn ngày nhận <ngày nhận>, ngày trả <ngày trả> ở trang chủ, chọn phòng <loại phòng> rồi bấm Reserve Now
+* chọn ngày nhận <ngày nhận> và ngày trả <ngày trả> ở trang chủ
+* bấm button "Book now" ở phòng <loại phòng>
+* bấm button "Reserve Now"
+* kiểm tra form thông tin khách hàng hiển thị các ô "Firstname", "Lastname", "Email", "Phone"

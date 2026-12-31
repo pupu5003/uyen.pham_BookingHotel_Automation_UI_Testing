@@ -1,0 +1,32 @@
+# Gauge - metadata dir
+.gauge
+
+# Gauge - log files dir
+logs
+
+# Gauge - reports dir
+reports
+
+# Gauge - java class output directory
+gauge_bin
+
+# Maven
+target/
+
+# IDE (giữ lại .vscode/settings.json để VS Code nhận diện file .spec/.cpt)
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+
+# Claude Code - cấu hình cá nhân
+.claude/settings.local.json
+
+# Môi trường cục bộ / secrets
+.env
+*.local.properties
+env/default/admin.properties
+
+# OS
+.DS_Store
+Thumbs.db

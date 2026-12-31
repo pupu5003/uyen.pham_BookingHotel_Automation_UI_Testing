@@ -1,0 +1,108 @@
+# đăng nhập với username <username> password <password> và lưu token vào biến <variable>
+* khởi tạo request với timeout bằng "30" giây
+* với headers
+
+   |key         |value           |
+   |------------|----------------|
+   |Content-Type|application/json|
+
+* với json body
+
+   |path      |type  |value     |
+   |----------|------|----------|
+   |$.username|string|<username>|
+   |$.password|string|<password>|
+
+* gửi request "POST" đến "https://automationintesting.online/api/auth/login"
+* kiểm tra status bằng "200"
+* lưu giá trị header "Set-Cookie" vào <variable>
+
+# đặt phòng <roomId> từ <fromDate> đến <toDate> cho khách <họ> <tên>
+* khởi tạo request với timeout bằng "30" giây
+* với headers
+
+   |key         |value           |
+   |------------|----------------|
+   |Content-Type|application/json|
+
+* với json body
+
+   |path                   |type  |value               |
+   |-----------------------|------|--------------------|
+   |$.roomid               |number|<roomId>            |
+   |$.firstname            |string|<tên>               |
+   |$.lastname             |string|<họ>                |
+   |$.depositpaid          |bool  |true                |
+   |$.email                |string|cuong.le@example.com|
+   |$.phone                |string|09234567890         |
+   |$.bookingdates.checkin |string|<fromDate>          |
+   |$.bookingdates.checkout|string|<toDate>            |
+
+* gửi request "POST" đến "https://automationintesting.online/api/booking"
+
+# đặt thành công phòng <roomId> từ <fromDate> đến <toDate> và lưu bookingId vào biến <variable>
+* đặt phòng <roomId> từ <fromDate> đến <toDate> cho khách "Nguyen Van" "Cuong"
+* kiểm tra status bằng "201"
+* lưu giá trị body "$.booking.bookingid" vào <variable>
+
+# xóa đặt phòng với bookingId là <BookingId>
+* đăng nhập với username ":ENV_admin_username" password ":ENV_admin_password" và lưu token vào biến ":SC_token"
+* khởi tạo request với timeout bằng "30" giây
+* với headers
+
+   |key   |value          |
+   |------|---------------|
+   |Cookie|:SC_token      |
+* nối chuỗi văn bản "https://automationintesting.online/api/booking/" <BookingId> "" và lưu vào biến ":SC_url_delete"
+* gửi request "DELETE" đến ":SC_url_delete"
+* kiểm tra status bằng "202"
+
+# tạo booking sẵn phòng <roomId> cho khách tên <tên> họ <họ> email <email> số điện thoại <sđt> từ <fromDate> đến <toDate> và lưu bookingId vào biến <variable>
+* khởi tạo request với timeout bằng "30" giây
+* với headers
+
+   |key         |value           |
+   |------------|----------------|
+   |Content-Type|application/json|
+
+* với json body
+
+   |path                   |type  |value     |
+   |-----------------------|------|----------|
+   |$.roomid               |number|<roomId>  |
+   |$.firstname            |string|<tên>     |
+   |$.lastname             |string|<họ>      |
+   |$.depositpaid          |bool  |true      |
+   |$.email                |string|<email>   |
+   |$.phone                |string|<sđt>     |
+   |$.bookingdates.checkin |string|<fromDate>|
+   |$.bookingdates.checkout|string|<toDate>  |
+
+* gửi request "POST" đến "https://automationintesting.online/api/booking"
+* kiểm tra status bằng "201"
+* lưu giá trị body "$.bookingid" vào <variable>
+
+# tạo booking sẵn của khách Minh Nguyen cho phòng <roomId> từ <checkin> đến <checkout>
+* khởi tạo request với timeout bằng "30" giây
+* với headers
+
+   |key         |value           |
+   |------------|----------------|
+   |Content-Type|application/json|
+
+* với json body
+
+   |path                   |type  |value                |
+   |-----------------------|------|---------------------|
+   |$.roomid               |number|<roomId>             |
+   |$.firstname            |string|Minh                 |
+   |$.lastname             |string|Nguyen               |
+   |$.depositpaid          |bool  |true                 |
+   |$.email                |string|minh.nguyen@gmail.com|
+   |$.phone                |string|09123456788          |
+   |$.bookingdates.checkin |string|<checkin>            |
+   |$.bookingdates.checkout|string|<checkout>           |
+
+* gửi request "POST" đến "https://automationintesting.online/api/booking"
+* kiểm tra status bằng "201"
+* lưu giá trị body "$.bookingid" vào ":SC_bookingId"

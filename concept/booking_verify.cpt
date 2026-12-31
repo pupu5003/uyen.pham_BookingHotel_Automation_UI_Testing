@@ -1,0 +1,102 @@
+# kiểm tra phòng <roomId> tồn tại
+* khởi tạo request với timeout bằng "30" giây
+* nối chuỗi văn bản "https://automationintesting.online/api/room/" <roomId> "" và lưu vào biến ":SC_url"
+* gửi request "GET" đến ":SC_url"
+* kiểm tra status bằng "200"
+* kiểm tra body response thoả các điều kiện trong bảng
+
+   |path    |type  |expression|
+   |--------|------|----------|
+   |$.roomid|number|<roomId>  |
+
+# kiểm tra phòng <roomId> không tồn tại
+* khởi tạo request với timeout bằng "30" giây
+* nối chuỗi văn bản "https://automationintesting.online/api/room/" <roomId> "" và lưu vào biến ":SC_url"
+* gửi request "GET" đến ":SC_url"
+* kiểm tra status bằng "404"
+
+# lấy danh sách booking của phòng <roomId>
+* đăng nhập với username ":ENV_admin_username" password ":ENV_admin_password" và lưu token vào biến ":SC_token"
+* khởi tạo request với timeout bằng "30" giây
+* với headers
+
+   |key   |value    |
+   |------|---------|
+   |Cookie|:SC_token|
+* nối chuỗi văn bản "https://automationintesting.online/api/booking?roomid=" <roomId> "" và lưu vào biến ":SC_url"
+* gửi request "GET" đến ":SC_url"
+* kiểm tra status bằng "200"
+
+# đọc lại booking <bookingId> và kiểm tra phòng <roomId> khách <tên> <họ> từ <checkin> đến <checkout>
+* gán ngày <checkin> theo định dạng API vào biến ":SC_api_ci"
+* gán ngày <checkout> theo định dạng API vào biến ":SC_api_co"
+* khởi tạo request với timeout bằng "30" giây
+* với headers
+
+   |key   |value    |
+   |------|---------|
+   |Cookie|:SC_token|
+* nối chuỗi văn bản "https://automationintesting.online/api/booking/" <bookingId> "" và lưu vào biến ":SC_url"
+* gửi request "GET" đến ":SC_url"
+* kiểm tra status bằng "200"
+* kiểm tra body response thoả các điều kiện trong bảng
+
+   |path                   |type  |expression|
+   |-----------------------|------|----------|
+   |$.bookingid            |number|<bookingId>|
+   |$.roomid               |number|<roomId>  |
+   |$.firstname            |string|<tên>     |
+   |$.lastname             |string|<họ>      |
+   |$.bookingdates.checkin |string|:SC_api_ci|
+   |$.bookingdates.checkout|string|:SC_api_co|
+
+# lịch của phòng <roomId> có đúng 1 khoảng từ <checkin> đến <checkout>
+* gán ngày <checkin> theo định dạng API vào biến ":SC_tim_ci"
+* gán ngày <checkout> theo định dạng API vào biến ":SC_tim_co"
+* khởi tạo request với timeout bằng "30" giây
+* nối chuỗi văn bản "https://automationintesting.online/api/booking/summary?roomid=" <roomId> "" và lưu vào biến ":SC_url"
+* gửi request "GET" đến ":SC_url"
+* kiểm tra status bằng "200"
+* kiểm tra số phần tử thoả "$.bookings[?(@.bookingDates.checkin=='${:SC_tim_ci}' && @.bookingDates.checkout=='${:SC_tim_co}')]" bằng "1"
+
+# kiểm tra phòng <roomId> có booking của khách <tên> <họ> từ <checkin> đến <checkout>
+* gán giá trị <tên> vào biến ":SC_tim_ten"
+* gán giá trị <họ> vào biến ":SC_tim_ho"
+* gán ngày <checkin> theo định dạng API vào biến ":SC_tim_ci"
+* lấy danh sách booking của phòng <roomId>
+* kiểm tra số phần tử thoả "$.bookings[?(@.firstname=='${:SC_tim_ten}' && @.lastname=='${:SC_tim_ho}' && @.bookingdates.checkin=='${:SC_tim_ci}')]" bằng "1"
+* lưu giá trị body "$.bookings[?(@.firstname=='${:SC_tim_ten}' && @.lastname=='${:SC_tim_ho}' && @.bookingdates.checkin=='${:SC_tim_ci}')].bookingid" vào ":SC_bookingId_ui"
+* đọc lại booking ":SC_bookingId_ui" và kiểm tra phòng <roomId> khách <tên> <họ> từ <checkin> đến <checkout>
+* lịch của phòng <roomId> có đúng 1 khoảng từ <checkin> đến <checkout>
+
+# kiểm tra phòng <roomId> không có booking nào của khách có <trường> là <giá trị>
+* gán giá trị <trường> vào biến ":SC_tim_truong"
+* gán giá trị <giá trị> vào biến ":SC_tim_gt"
+* lấy danh sách booking của phòng <roomId>
+* kiểm tra số phần tử thoả "$.bookings[?(@.${:SC_tim_truong}=='${:SC_tim_gt}')]" bằng "0"
+
+# tra cứu các phòng không khả dụng từ <checkin> đến <checkout>
+* gán ngày <checkin> theo định dạng API vào biến ":SC_api_ci"
+* gán ngày <checkout> theo định dạng API vào biến ":SC_api_co"
+* khởi tạo request với timeout bằng "30" giây
+* nối chuỗi văn bản "https://automationintesting.online/api/booking/unavailable?checkin=" ":SC_api_ci" "" và lưu vào biến ":SC_url"
+* nối chuỗi văn bản ":SC_url" "&checkout=" ":SC_api_co" và lưu vào biến ":SC_url"
+* gửi request "GET" đến ":SC_url"
+* kiểm tra status bằng "200"
+
+# phòng <roomId> còn trống từ <checkin> đến <checkout>
+* gán giá trị <roomId> vào biến ":SC_tim_phong"
+* tra cứu các phòng không khả dụng từ <checkin> đến <checkout>
+* kiểm tra số phần tử thoả "$[?(@.roomid==${:SC_tim_phong})]" bằng "0"
+
+# phòng <roomId> đã kín lịch từ <checkin> đến <checkout>
+* gán giá trị <roomId> vào biến ":SC_tim_phong"
+* tra cứu các phòng không khả dụng từ <checkin> đến <checkout>
+* kiểm tra số phần tử thoả "$[?(@.roomid==${:SC_tim_phong})]" bằng "1"
+
+# kiểm tra phòng <roomId> không có booking của khách <tên> <họ> ngày nhận <checkin>
+* gán giá trị <tên> vào biến ":SC_tim_ten"
+* gán giá trị <họ> vào biến ":SC_tim_ho"
+* gán ngày <checkin> theo định dạng API vào biến ":SC_tim_ci"
+* lấy danh sách booking của phòng <roomId>
+* kiểm tra số phần tử thoả "$.bookings[?(@.firstname=='${:SC_tim_ten}' && @.lastname=='${:SC_tim_ho}' && @.bookingdates.checkin=='${:SC_tim_ci}')]" bằng "0"

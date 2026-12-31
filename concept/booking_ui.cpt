@@ -1,0 +1,56 @@
+# nhập thông tin khách tên <Firstname> họ <Lastname> email <Email> số điện thoại <Phone>
+* nhập "Firstname" là <Firstname>
+* nhập "Lastname" là <Lastname>
+* nhập "Email" là <Email>
+* nhập "Phone" là <Phone>
+
+
+# kết quả đặt phòng bị từ chối phòng <roomId> với khách có <trường> là <giá trị>
+* không hiển thị xác nhận đặt phòng
+* kiểm tra phòng <roomId> không có booking nào của khách có <trường> là <giá trị>
+
+# đặt phòng thành công trên giao diện loại phòng <loại phòng> từ <checkin> đến <checkout> cho khách <tên> <họ>
+* mở form đặt phòng ":SC_roomId" từ ngày <checkin> đến ngày <checkout>
+* nhập thông tin khách tên <tên> họ <họ> email "thy.nguyen@gmail.com" số điện thoại "09012345678"
+* bấm button "Reserve Now"
+* kiểm tra hiển thị xác nhận đặt phòng từ <checkin> đến <checkout>
+* kiểm tra phòng ":SC_roomId" có đúng 1 booking của khách <tên> <họ> từ <checkin> đến <checkout>
+
+# đặt phòng trên giao diện bị từ chối loại phòng <loại phòng> từ <checkin> đến <checkout> cho khách <tên> <họ>
+* mở form đặt phòng ":SC_roomId" từ ngày <checkin> đến ngày <checkout>
+* nhập thông tin khách tên <tên> họ <họ> email "thy.nguyen@gmail.com" số điện thoại "09012345678"
+* bấm button "Reserve Now"
+* kiểm tra không hiển thị xác nhận đặt phòng
+* kiểm tra phòng ":SC_roomId" không có booking của khách <tên> <họ> ngày nhận <checkin>
+
+# form vẫn giữ thông tin khách tên <tên> họ <họ> email <email> số điện thoại <sđt>
+* form thông tin khách được hiển thị
+* ô "tên" có giá trị <tên>
+* ô "họ" có giá trị <họ>
+* ô "email" có giá trị <email>
+* ô "số điện thoại" có giá trị <sđt>
+
+# kiểm tra form có thông tin khách tên <Firstname> họ <Lastname> email <Email> số điện thoại <Phone>
+* kiểm tra ô "Firstname" có giá trị <Firstname>
+* kiểm tra ô "Lastname" có giá trị <Lastname>
+* kiểm tra ô "Email" có giá trị <Email>
+* kiểm tra ô "Phone" có giá trị <Phone>
+
+# kiểm tra đặt phòng <roomId> bị từ chối cho khách <tên> <họ> ngày nhận <checkin>
+* kiểm tra không hiển thị xác nhận đặt phòng
+* kiểm tra phòng <roomId> không có booking của khách <tên> <họ> ngày nhận <checkin>
+* kiểm tra hiển thị thông báo lỗi cho khách
+
+# kiểm tra đặt phòng <roomId> bị từ chối cho khách <tên> <họ> ngày nhận <checkin> và lịch phòng chỉ có khoảng từ <từ ngày> đến <đến ngày>
+* kiểm tra không hiển thị xác nhận đặt phòng
+* kiểm tra phòng <roomId> không có booking của khách <tên> <họ> ngày nhận <checkin>
+* lịch của phòng <roomId> có đúng 1 khoảng từ <từ ngày> đến <đến ngày>
+* kiểm tra hiển thị thông báo lỗi cho khách
+
+# chuẩn bị cho khách tên <tên> họ <họ> đặt phòng <roomId> còn trống từ ngày <checkin> đến ngày <checkout>
+* gán giá trị <tên> vào biến ":SC_ten"
+* gán giá trị <họ> vào biến ":SC_ho"
+* gán giá trị <roomId> vào biến ":SC_roomId"
+* gán giá trị <checkin> vào biến ":SC_ci"
+* gán giá trị <checkout> vào biến ":SC_co"
+* phòng <roomId> còn trống từ <checkin> đến <checkout>

@@ -1,0 +1,4 @@
+# Tạo file admin.properties cùng thư mục này với nội dung như dưới, điền tài khoản admin thật.
+# admin.properties đã nằm trong .gitignore nên không bị đưa lên git.
+admin_username = <tên đăng nhập admin>
+admin_password = <mật khẩu admin>
